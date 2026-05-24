@@ -1,0 +1,87 @@
+<div class="container mt-5">
+
+  <div class="card shadow p-4">
+
+    <h2 class="text-center mb-4">
+      Conversor de Monedas
+    </h2>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Monto
+      </label>
+
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="monto"
+      >
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6">
+
+        <label class="form-label">
+          Moneda Origen
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="monedaOrigen"
+        >
+
+          <option
+            *ngFor="let moneda of monedas"
+            [value]="moneda"
+          >
+            {{ moneda }}
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <label class="form-label">
+          Moneda Destino
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="monedaDestino"
+        >
+
+          <option
+            *ngFor="let moneda of monedas"
+            [value]="moneda"
+          >
+            {{ moneda }}
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <button
+      class="btn btn-success w-100 mt-4"
+      (click)="convertir()"
+    >
+      Convertir
+    </button>
+
+    <div class="alert alert-primary mt-4">
+
+      Resultado:
+      {{ resultado }}
+
+    </div>
+
+  </div>
+
+</div>

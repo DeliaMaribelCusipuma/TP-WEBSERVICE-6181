@@ -1,0 +1,37 @@
+<div class="container mt-4">
+
+  <h1 class="text-center mb-4">
+    Portal de Películas
+  </h1>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-4" *ngFor="let pelicula of peliculas">
+
+      <div class="card h-100 shadow">
+
+        <img [src]="pelicula.image" class="card-img-top">
+
+        <div class="card-body">
+
+          <h5 class="card-title">
+            {{ pelicula.title }}
+          </h5>
+
+          <p>
+            <strong>Año:</strong> {{ pelicula.year }}
+          </p>
+
+          <p class="card-text">
+            {{ pelicula.description }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

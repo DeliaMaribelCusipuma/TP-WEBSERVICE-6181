@@ -1,0 +1,70 @@
+<div class="container mt-5">
+
+  <div class="card shadow p-4">
+
+    <h2 class="text-center mb-4">
+      Texto a Voz
+    </h2>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Texto
+      </label>
+
+      <textarea
+        class="form-control"
+        rows="4"
+        [(ngModel)]="texto"
+      ></textarea>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Voz
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="idioma"
+      >
+
+        <option
+          *ngFor="let voz of voces"
+          [value]="voz"
+        >
+          {{ voz }}
+        </option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      (click)="generarAudio()"
+    >
+      Generar Audio
+    </button>
+
+    <div
+      class="mt-4"
+      *ngIf="audioUrl"
+    >
+
+      <audio controls class="w-100">
+
+        <source
+          [src]="audioUrl"
+          type="audio/mp3"
+        >
+
+      </audio>
+
+    </div>
+
+  </div>
+
+</div>
